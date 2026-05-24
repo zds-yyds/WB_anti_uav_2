@@ -1,0 +1,13 @@
+
+include_once scenario/blue.txt
+include_once scenario/red.txt
+
+event_pipe
+   file output/start.aer
+end_event_pipe
+
+end_time 4 h
+# 想定2: 中等 - 双堆集, 轻雾
+# 8架无人机(4种型号), 混合高度
+start_date jun 26 2025
+start_time 11:46:00

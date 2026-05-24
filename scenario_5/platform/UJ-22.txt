@@ -1,0 +1,35 @@
+/*
+UJ-22 - Ukraine
+攻击型, 翼展4.2m, 机长3.7m
+速度归一化: 17-22 m/s [中型中速]
+*/
+include_once ./UAV.txt
+
+platform_type UJ-22 UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 79 km/h
+      minimum_speed 61 km/h
+      maximum_altitude 6000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 60 kg
+   fuel_mass 25 kg
+   edit fuel 
+        maximum_quantity 25 kg
+        initial_quantity 25 kg
+        consumption_rate 3.125 kg/h
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature UJ-22_RADAR_SIG
+   
+end_platform_type
+
+radar_signature UJ-22_RADAR_SIG
+   constant 0.8 m^2
+end_radar_signature

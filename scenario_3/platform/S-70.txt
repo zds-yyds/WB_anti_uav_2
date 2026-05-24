@@ -1,0 +1,35 @@
+/*
+S-70 "Okhotnik" - Russia
+隐身无人作战飞机, 翼展18-20m, 机长13-14m
+速度归一化: 90-100 m/s [大型高速]
+*/
+include_once ./UAV.txt
+
+platform_type S-70 UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 360 km/h
+      minimum_speed 324 km/h
+      maximum_altitude 18000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 20000 kg
+   fuel_mass 3000 kg
+   edit fuel 
+        maximum_quantity 3000 kg
+        initial_quantity 3000 kg
+        consumption_rate 500 kg/h
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature S-70_RADAR_SIG
+   
+end_platform_type
+
+radar_signature S-70_RADAR_SIG
+   constant 0.05 m^2
+end_radar_signature

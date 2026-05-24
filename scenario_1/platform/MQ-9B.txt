@@ -1,0 +1,34 @@
+/*
+MQ-9B - USA
+察打一体, 翼展24m, 机长11.7m
+速度归一化: 44 m/s [大型高速]
+*/
+include_once ./UAV.txt
+
+platform_type MQ-9B UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 158 km/h
+      maximum_altitude 12200 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 2223 kg
+   fuel_mass 2720 kg
+   edit fuel 
+        maximum_quantity 2720 kg
+        initial_quantity 2720 kg
+        consumption_rate 0.03 kg/s
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature MQ-9B_RADAR_SIG
+   
+end_platform_type
+
+radar_signature MQ-9B_RADAR_SIG
+   constant 16 m^2
+end_radar_signature

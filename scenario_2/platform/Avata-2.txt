@@ -1,0 +1,34 @@
+/*
+DJI Avata 2 - China
+377g, 民用FPV无人机
+速度归一化: 12 m/s [小型低速]
+*/
+include_once ./UAV.txt
+
+platform_type Avata-2 UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 43 km/h
+      maximum_altitude 5000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 232 g
+   fuel_mass 145 g
+   edit fuel 
+        maximum_quantity 145 g
+        initial_quantity 145 g
+        consumption_rate 6.3 g/min
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature Avata-2_RADAR_SIG
+   
+end_platform_type
+
+radar_signature Avata-2_RADAR_SIG
+   constant 0.03 m^2
+end_radar_signature

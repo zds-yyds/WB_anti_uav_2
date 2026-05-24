@@ -1,0 +1,34 @@
+/*
+DJI Matrice 4E - China
+1420g, 商用无人机
+速度归一化: 12 m/s [小型低速]
+*/
+include_once ./UAV.txt
+
+platform_type Matrice-4E UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 43 km/h
+      maximum_altitude 4000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 1170 g
+   fuel_mass 250 g
+   edit fuel 
+        maximum_quantity 250 g
+        initial_quantity 250 g
+        consumption_rate 5.1 g/min
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature Matrice-4E_RADAR_SIG
+   
+end_platform_type
+
+radar_signature Matrice-4E_RADAR_SIG
+   constant 0.2 m^2
+end_radar_signature

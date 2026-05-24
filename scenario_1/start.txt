@@ -1,0 +1,13 @@
+
+include_once scenario/blue.txt
+include_once scenario/red.txt
+
+event_pipe
+   file output/start.aer
+end_event_pipe
+
+end_time 2 h
+# 想定1: 简单 - 塔里木盆地, 干燥晴朗
+# 4架无人机(2种型号), 低空低速
+start_date jun 26 2025
+start_time 11:46:00

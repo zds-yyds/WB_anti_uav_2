@@ -1,0 +1,34 @@
+/*
+nEUROn - Europe
+隐身无人作战飞机, 翼展12.5m, 机长9.2m
+速度归一化: 81 m/s [大型高速]
+*/
+include_once ./UAV.txt
+
+platform_type NERUON UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 292 km/h
+      maximum_altitude 14000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 4900 kg
+   fuel_mass 800 kg
+   edit fuel 
+        maximum_quantity 800 kg
+        initial_quantity 800 kg
+        consumption_rate 500 kg/h
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature NERUON_RADAR_SIG
+   
+end_platform_type
+
+radar_signature NERUON_RADAR_SIG
+   constant 5 m^2
+end_radar_signature

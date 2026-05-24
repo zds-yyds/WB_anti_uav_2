@@ -1,0 +1,103 @@
+
+include_once platform/RQ-11.txt
+include_once platform/RUSSIAN_LANCET-3.txt
+include_once platform/UJ-22.txt
+include_once platform/Matrice-4E.txt
+
+# =============================================================================
+# 想定2: 中等 - 双堆集 (116.901085E, 33.423298N)
+# 8架无人机, 4种型号 (RQ-11, LANCET-3, UJ-22, Matrice-4E)
+# 混合高度, 中等速度
+# =============================================================================
+
+# RQ-11编队 - 从东北方向接近
+platform RQ-11_1 RQ-11
+   position 33.45n 116.93e altitude 800 m 
+   route
+      label Waypoint-0
+      position 33.45n 116.93e altitude 800 m
+         speed 36 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 800 m
+   end_route
+end_platform
+
+platform RQ-11_2 RQ-11
+   position 33.44n 116.94e altitude 700 m 
+   route
+      label Waypoint-0
+      position 33.44n 116.94e altitude 700 m
+         speed 40 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 700 m
+   end_route
+end_platform
+
+# LANCET-3编队 - 从东侧接近
+platform RUSSIAN_LANCET-3_1 RUSSIAN_LANCET-3
+   position 33.42n 116.95e altitude 1000 m 
+   route
+      label Waypoint-0
+      position 33.42n 116.95e altitude 1000 m
+         speed 40 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 1000 m
+   end_route
+end_platform
+
+platform RUSSIAN_LANCET-3_2 RUSSIAN_LANCET-3
+   position 33.43n 116.96e altitude 1200 m 
+   route
+      label Waypoint-0
+      position 33.43n 116.96e altitude 1200 m
+         speed 36 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 1200 m
+   end_route
+end_platform
+
+# UJ-22编队 - 从南侧接近
+platform UJ-22_1 UJ-22
+   position 33.39n 116.89e altitude 1500 m 
+   route
+      label Waypoint-0
+      position 33.39n 116.89e altitude 1500 m
+         speed 65 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 1500 m
+   end_route
+end_platform
+
+platform UJ-22_2 UJ-22
+   position 33.38n 116.91e altitude 1800 m 
+   route
+      label Waypoint-0
+      position 33.38n 116.91e altitude 1800 m
+         speed 70 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 1800 m
+   end_route
+end_platform
+
+# Matrice-4E编队 - 从西侧接近
+platform Matrice-4E_1 Matrice-4E
+   position 33.43n 116.86e altitude 500 m 
+   route
+      label Waypoint-0
+      position 33.43n 116.86e altitude 500 m
+         speed 43 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 500 m
+   end_route
+end_platform
+
+platform Matrice-4E_2 Matrice-4E
+   position 33.42n 116.87e altitude 600 m 
+   route
+      label Waypoint-0
+      position 33.42n 116.87e altitude 600 m
+         speed 40 km/h
+      label Waypoint-1
+      position 33.423298n 116.901085e altitude 600 m
+   end_route
+end_platform

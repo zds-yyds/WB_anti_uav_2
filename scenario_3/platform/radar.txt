@@ -1,0 +1,99 @@
+
+antenna_pattern RADAR_ANT 
+   uniform_pattern  
+      peak_gain   50 db         
+      minimum_gain -10 db       
+      beamwidth   2.5  deg      
+   end_uniform_pattern
+end_antenna_pattern
+
+sensor RADAR WSF_RADAR_SENSOR
+
+   slew_mode             azimuth
+   azimuth_slew_limits   -180 deg 180 deg
+   elevation_slew_limits 10 deg 90 deg 
+   update_interval        3 sec 
+   selection_mode    single   
+   initial_mode      TWS 
+   mode_select_delay 10.0 s  
+   send_track_drop_on_turn_off on
+   mode_template 
+      compute_measurement_errors false
+      frame_time             5 s   
+      scan_mode               both            
+      azimuth_scan_limits     -70 deg 70 deg  
+      elevation_scan_limits   -70 deg 70 deg 
+
+      azimuth_field_of_view   -80 deg 80 deg 
+      elevation_field_of_view -80 deg 80 deg
+
+      maximum_range           20 km 
+      minimum_range           0.1 km 
+
+      adjustment_factor   1   dB  
+      integration_gain    10  dB  
+      detection_threshold 44.7   dB 
+      
+      doppler_resolution  1.0 m/s
+
+         no_swerling_case    
+         
+         detector_law linear       
+         number_of_pulses_integrated 30       
+         probability_of_false_alarm  1.0e-6 
+         
+
+
+      transmitter 
+         power                      5 mw   
+         frequency                  9  GHz  
+         bandwidth                  10  mhz  
+         antenna_pattern            RADAR_ANT    
+         pulse_width                10 us   
+         pulse_repetition_frequency 400 hz 
+         pulse_compression_ratio    20 dB
+      end_transmitter 
+   
+
+      receiver 
+         antenna_pattern          RADAR_ANT 
+         bandwidth                10 mhz    
+         noise_power              -160 dBw 
+         internal_loss            0  db 
+      end_receiver   
+
+      jamming_perception_threshold 13 db
+      
+      track_quality 0.5     
+      reports_iff        
+   end_mode_template
+   ignore_same_side
+   mode TWS
+         scan_mode   both  
+         azimuth_scan_limits     -180 deg 180 deg  
+         elevation_scan_limits   -10 deg 90 deg  
+
+         azimuth_field_of_view   -180 deg 180 deg  
+         elevation_field_of_view -10 deg 90 deg  
+            
+      frame_time 0.001 s
+      search_while_track
+      maximum_request_count    40
+      hits_to_establish_track  1  1  
+      hits_to_maintain_track   1  1 
+      track_quality            1
+
+         signal_processor  simple_doppler            
+            minimum_doppler_speed    1 m/s     
+         end_signal_processor
+      
+      reports_range
+      reports_bearing
+      reports_elevation
+      reports_location
+      reports_velocity
+      reports_range_rate 
+   end_mode
+end_sensor
+
+

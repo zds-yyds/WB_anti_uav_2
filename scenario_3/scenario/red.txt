@@ -1,0 +1,9 @@
+
+include_once platform/weapon_vehicle.txt
+
+# WB武器位置: 广州 (113.30E, 23.24N)
+platform WB_Weapon MICROWAVE_LAUNCHER_VEHICLE
+   position 23.24n 113.30e altitude 30 m
+
+end_platform
+

@@ -1,0 +1,34 @@
+/*
+CH-5 (Caihong-5) - China
+察打一体, 翼展21m
+速度归一化: 32 m/s [大型中速]
+*/
+include_once ./UAV.txt
+
+platform_type CH-5 UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 115 km/h
+      maximum_altitude 9000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 2300 kg
+   fuel_mass 1000 kg
+   edit fuel 
+        maximum_quantity 1000 kg
+        initial_quantity 1000 kg
+        consumption_rate 28.57 kg/h
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature CH-5_RADAR_SIG
+   
+end_platform_type
+
+radar_signature CH-5_RADAR_SIG
+   constant 3 m^2
+end_radar_signature

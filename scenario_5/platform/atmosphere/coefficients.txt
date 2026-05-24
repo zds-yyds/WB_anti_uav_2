@@ -1,0 +1,24 @@
+# ****************************************************************************
+# 想定5大气系数 (美济礁 - 海洋性/热带)
+# atmosphere_model 2 (中纬度夏季), haze_model 3 (海军海洋性)
+# ****************************************************************************
+
+# Nd:YAG激光
+# 波长1064nm; 雾霾模型1-5
+include_once COEFS1064_1.txt
+include_once COEFS1064_2.txt
+include_once COEFS1064_3.txt
+include_once COEFS1064_4.txt
+include_once COEFS1064_5.txt
+
+# 二氧化碳激光
+# 波长1000nm; 雾霾模型1
+include_once COEFS1000_1.txt
+
+# COIL (碘激光)
+# 波长1315nm; 雾霾模型1
+include_once COEFS1315_1.txt
+
+# 氟化氘激光
+# 波长3800nm; 雾霾模型1
+include_once COEFS3800_1.txt

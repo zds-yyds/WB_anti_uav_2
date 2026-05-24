@@ -1,0 +1,324 @@
+
+include_once platform/atmosphere/coefficients.txt
+include_once platform/radar.txt
+
+script_variables
+     int count1 = 0;
+     int count2 = 0;
+     int pulseCount = 0;
+     bool seedInitialized = false;
+     WsfTrack aLockedTra = WsfTrack();
+end_script_variables
+
+
+weapon_effects hel_lethality WSF_HEL_LETHALITY
+   category UAV
+      minimum_energy_density 1000 kj/cm^2
+      damage_radius 100 cm
+   end_category
+end_weapon_effects
+
+weapon HEL WSF_LASER_WEAPON
+
+   firing_time 5.0 sec
+   firing_update_interval 0.1 seconds
+
+   weapon_effects hel_lethality
+
+   fluence_model default
+      # 想定2: 双堆集 - 轻雾
+      # 注: atmosphere_model 2 + haze_model 2(轻雾)模拟雾天
+      atmosphere_model 2
+      haze_model 2
+      aperture_diameter 1 m
+
+      power 15 mw 
+
+      wavelength 1.064 microns
+
+      CN2_form hv57
+
+      jitter 6.61e-10 radians
+
+      beam_quality 1.8  
+
+   end_fluence_model
+
+end_weapon
+
+platform_type MICROWAVE_LAUNCHER_VEHICLE WSF_PLATFORM 
+   icon tbm_launcher
+   side red
+   mover WSF_GROUND_MOVER 
+   end_mover
+   height 200 m 
+   sensor radar RADAR
+        on
+        internal_link          track_pro
+   end_sensor
+   
+   weapon microwave_weapon HEL 
+   end_weapon
+   
+   processor track_pro WSF_TRACK_PROCESSOR
+         update_interval 1 s
+         purge_interval 2 s
+         report_method on_update 
+         on
+         script_variables
+              WsfLaserWeapon microwave_weapon = (WsfLaserWeapon)PLATFORM.Weapon("microwave_weapon");
+              bool mLockonDelay = true;
+              double mLockonDelayTime = 2.0;
+              double saveTime = 0.0;  
+              bool locked = false;
+              string attackTarget = "";
+         end_script_variables
+         
+         # 选择最近的未被击毁目标
+         script string GetTargetFromNearly()
+            double minRange = 0;
+            string name = "";
+            foreach(WsfTrack tra in PLATFORM.MasterTrackList()){
+               if(tra.IsNull()) continue;
+               WsfPlatform plat = tra.Target();   
+               if(plat.AuxDataBool("isBroken")) continue;                  
+               double slantRange = PLATFORM.SlantRangeTo(plat);  
+               if(minRange < 1) {
+                  minRange = slantRange;
+                  name = plat.Name();
+                  continue;
+               }
+               if(minRange > slantRange) {
+                  minRange = slantRange;
+                  name = plat.Name();              
+               }
+            }
+            return name;
+         end_script
+         on_update 
+               if(PLATFORM.MasterTrackList().Size() == 0 ) return;
+               if(count1 != 0) return;
+               attackTarget = GetTargetFromNearly();
+               if(attackTarget == "") return;
+               foreach(WsfTrack tra in PLATFORM.MasterTrackList()){
+                       if(tra.IsNull()) continue;
+                       WsfPlatform plat = tra.Target();
+                       if(plat.AuxDataBool("isBroken")) continue;
+                       
+                       if(attackTarget != plat.Name()) continue;
+
+                       if(plat.IsValid() && attackTarget == plat.Name()){
+                              
+                              if ((mLockonDelay) && (! microwave_weapon.IsFiring()))
+                              {
+                                   if(!locked){
+                                         locked = true;
+                                         writeln("T = ",TIME_NOW, " [Lock and engage target: ",tra.TargetName(),", CUR_RANGE : ",tra.SlantRangeTo(PLATFORM),"]");
+                                         aLockedTra = tra;
+                                         saveTime = TIME_NOW+mLockonDelayTime ;
+                                         return;
+                                   }else{
+                                         if(TIME_NOW < saveTime) return;
+                                   }
+                                   if (! microwave_weapon.IsFiring())
+                                   {
+                                        microwave_weapon.Fire(aLockedTra.TargetName(), "");
+                                        locked = false;
+                                   }
+                                   else{
+                                        return;
+                                   }
+                              }
+                              else{
+                                   return;
+                              }
+                       }
+                       else{
+                             return;
+                       }
+               }
+         end_on_update
+   end_processor
+
+end_platform_type
+
+
+# =============================================================================
+# WeaponHit回调 - 微波武器概率打击模型
+# =============================================================================
+# 概率逻辑:
+#   - 距离<3km: 10个脉冲累计击毁概率85%-95% (单脉冲约18%-26%)
+#   - 距离3-5km: 概率快速衰减, 10个脉冲累计仅约10% (单脉冲约1%)
+#   - 距离>5km: 无效果
+#   - 机型修正: 基于RCS大小 (大目标更容易命中)
+#   - 脉冲累积修正: 随脉冲数增加略微提升 (10%以内)
+#   - 天气修正: 按想定环境扣减概率
+# =============================================================================
+
+script void WeaponHit(WsfWeaponEngagement aWeaponEngagement, WsfPlatform aTargetPlatform) 
+     if(!aTargetPlatform.IsValid()) return;
+     if(aTargetPlatform.AuxDataBool("isBroken")) return;
+     
+     # 首次调用时从seed.txt读取种子并初始化, 确保每次运行结果不同
+     if(!seedInitialized) {
+          FileIO seedFile = FileIO();
+          int seed = 1;
+          if(seedFile.Open("seed.txt", "in")) {
+               string seedStr = seedFile.Readln();
+               seed = (int)(double)seedStr;
+               seedFile.Close();
+          }
+          MATH.SetSeed(seed);
+          # 写回seed+1, 下次运行用不同种子
+          if(seedFile.Open("seed.txt", "out")) {
+               seedFile.Writeln((string)(seed + 1));
+               seedFile.Close();
+          }
+          seedInitialized = true;
+     }
+     
+     WsfPlatform firingPlat = WsfSimulation.FindPlatform("WB_Weapon");
+     WsfLaserWeapon microwave_weapon = (WsfLaserWeapon)firingPlat.Weapon("microwave_weapon");
+     
+     # 累计脉冲数
+     pulseCount = pulseCount + 1;
+     
+     # 计算斜距(米)
+     double rangeM = firingPlat.SlantRangeTo(aTargetPlatform);
+     double rangeKm = rangeM / 1000.0;
+     
+     # -----------------------------------------------------------
+     # 第1步: 基于距离计算单脉冲基础命中概率
+     # 10个脉冲累计击毁概率公式: P_total = 1 - (1 - p_single)^10
+     #   P_total=0.85 => p_single ~ 0.174
+     #   P_total=0.90 => p_single ~ 0.206
+     #   P_total=0.95 => p_single ~ 0.259
+     # 距离<3km时, 越近概率越高(85%-95%对应10脉冲)
+     # -----------------------------------------------------------
+     double pSingle = 0.0;
+     
+     if(rangeKm > 5.0) {
+          # 超过5km: 无效果, 停火
+          writeln("T = ", TIME_NOW, " [Pulse ", pulseCount, " on ", aTargetPlatform.Name(), " - OUT OF RANGE (", (string)Format.Fixed(rangeKm, 2), " km)]");
+          microwave_weapon.CeaseFire();
+          pulseCount = 0;
+          count1 = 0;
+          count2 = 0;
+          return;
+     }
+     
+     if(rangeKm <= 3.0) {
+          # 0-3km: 线性插值, 越近概率越高
+          # 0km处: 10脉冲95%击毁 => p~0.259
+          # 3km处: 10脉冲85%击毁 => p~0.174
+          pSingle = 0.259 - (rangeKm / 3.0) * (0.259 - 0.174);
+     }
+     else {
+          # 3-5km: 指数快速衰减
+          # 3km处: p~0.174
+          # 5km处: 10脉冲10%击毁 => p~0.0105
+          # 衰减公式: p = 0.174 * exp(-1.4*(range-3))
+          double decay = Math.Pow(Math.E(), -1.4 * (rangeKm - 3.0));
+          pSingle = 0.174 * decay;
+     }
+     
+     # -----------------------------------------------------------
+     # 第2步: 机型修正 (基于目标类型)
+     # 大型/非隐身目标更容易命中(+3%~+5%)
+     # 隐身/小型目标更难命中(-3%~-5%)
+     # -----------------------------------------------------------
+     double typeModifier = 0.0;
+     string tgtName = aTargetPlatform.Type();
+     
+     if(tgtName == "MQ-9B") {
+          typeModifier = 0.05;       # 大型非隐身, 最易命中
+     }
+     else if(tgtName == "CH-5") {
+          typeModifier = 0.04;       # 大型非隐身
+     }
+     else if(tgtName == "NERUON") {
+          typeModifier = -0.03;      # 隐身设计
+     }
+     else if(tgtName == "S-70") {
+          typeModifier = -0.05;      # 隐身+高速, 最难命中
+     }
+     else if(tgtName == "UJ-22") {
+          typeModifier = 0.02;       # 中型
+     }
+     else if(tgtName == "RUSSIAN_LANCET-3") {
+          typeModifier = -0.02;      # 小型低RCS
+     }
+     else if(tgtName == "RQ-11") {
+          typeModifier = 0.01;       # 小型但非隐身
+     }
+     else if(tgtName == "Avata-2") {
+          typeModifier = -0.04;      # 极小型, 难命中
+     }
+     else if(tgtName == "Matrice-4E") {
+          typeModifier = -0.01;      # 小型民用
+     }
+     else if(tgtName == "Mavic-4-Pro") {
+          typeModifier = -0.02;      # 小型民用
+     }
+     
+     # -----------------------------------------------------------
+     # 第3步: 脉冲累积修正 (10%以内)
+     # 脉冲越多, 跟踪/校准越精确, 命中率略微提升
+     # -----------------------------------------------------------
+     double pulseModifier = 0.0;
+     if(pulseCount > 1) {
+          # 每多一个脉冲+1%, 上限10%
+          pulseModifier = Math.Min(0.01 * (pulseCount - 1), 0.10);
+     }
+     
+     # -----------------------------------------------------------
+     # 第4步: 天气修正
+     # 想定2: 双堆集 - 轻雾, 能见度降低
+     # 雾天惩罚5%
+     # -----------------------------------------------------------
+     double weatherPenalty = 0.05;
+     
+     # -----------------------------------------------------------
+     # 第5步: 计算最终概率并掷骰判定
+     # -----------------------------------------------------------
+     double finalProb = pSingle + typeModifier + pulseModifier - weatherPenalty;
+     # 概率钳制在[0, 1]范围
+     if(finalProb < 0.0) finalProb = 0.0;
+     if(finalProb > 1.0) finalProb = 1.0;
+     
+     # 生成随机数判定
+     double roll = MATH.RandomUniform(0.0, 1.0);
+     
+     writeln("T = ", TIME_NOW, " [Pulse ", pulseCount, " on ", aTargetPlatform.Name(), " | Range: ", (string)Format.Fixed(rangeKm, 2), " km | P_hit: ", (string)Format.Fixed(finalProb*100.0, 1), "% | Roll: ", (string)Format.Fixed(roll*100.0, 1), "%]");
+     
+     if(roll < finalProb) {
+          # 命中 - 目标击毁
+          writeln("T = ", TIME_NOW, " [*** TARGET DESTROYED: ", aTargetPlatform.Name(), " after ", pulseCount, " pulses at range ", (string)Format.Fixed(rangeKm, 2), " km ***]");
+          
+          microwave_weapon.CeaseFire();
+          aTargetPlatform.SetAuxData("isBroken", true);
+          aTargetPlatform.Comment("destroyed");
+          
+          # 重置计数器, 准备打击下一个目标
+          pulseCount = 0;
+          count1 = 0;
+          count2 = 0;
+          return;
+     }
+     
+     # 未命中 - 继续发射
+     count1 = count1 + 1;
+     
+     # 武器停火(照射时间到期)时重置计数器
+     if(!microwave_weapon.IsFiring()) {
+          count1 = 0;
+          count2 = 0;
+     }
+
+end_script
+
+
+
+observer
+    enable WEAPON_HIT
+end_observer

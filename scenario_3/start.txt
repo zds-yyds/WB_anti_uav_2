@@ -1,0 +1,13 @@
+
+include_once scenario/blue.txt
+include_once scenario/red.txt
+
+event_pipe
+   file output/start.aer
+end_event_pipe
+
+end_time 6 h
+# 想定3: 困难 - 广州, 热带雨+城市霾
+# 12架无人机(6种型号), 多方向多高度
+start_date jun 26 2025
+start_time 11:46:00

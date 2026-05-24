@@ -1,0 +1,54 @@
+
+platform_type UAV WSF_PLATFORM 
+   icon UAV
+   side blue
+   category UAV
+   
+   mover WSF_AIR_MOVER 
+      
+      
+   end_mover
+   
+   fuel WSF_FUEL
+        maximum_quantity 100 kg
+        initial_quantity 100 kg
+        consumption_rate 0.8 kg/s
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   aux_data
+      bool isBroken = false
+      double HP = 100
+   end_aux_data
+   
+   processor script WSF_SCRIPT_PROCESSOR
+         update_interval 1 s
+         
+         script_variables 
+             bool onlyFirst = true;
+         end_script_variables
+         on_update
+              if(onlyFirst && PLATFORM.AuxDataBool("isBroken")) {
+                   PLATFORM.Comment("broken!");
+                   onlyFirst = true;
+              }          
+         end_on_update
+   end_processor
+   
+   processor script1 WSF_SCRIPT_PROCESSOR
+         update_interval 1 s
+         
+         script_variables 
+             bool onlyFirst = true;
+         end_script_variables
+         on_update
+              
+              
+         end_on_update
+   end_processor
+
+end_platform_type
+

@@ -1,0 +1,9 @@
+
+include_once platform/weapon_vehicle.txt
+
+# WB武器位置: 塔里木盆地 (88.1856E, 39.5446N)
+platform WB_Weapon MICROWAVE_LAUNCHER_VEHICLE
+   position 39.5446n 88.1856e altitude 100 m
+
+end_platform
+

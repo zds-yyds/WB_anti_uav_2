@@ -1,0 +1,35 @@
+/*
+LANCET-3 - Russia
+自杀式巡飞弹
+速度归一化: 10-13 m/s [小型低速]
+*/
+include_once ./UAV.txt
+
+platform_type RUSSIAN_LANCET-3 UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 47 km/h
+      minimum_speed 36 km/h
+      maximum_altitude 5000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 7 kg
+   fuel_mass 5 kg
+   edit fuel 
+        maximum_quantity 5 kg
+        initial_quantity 5 kg
+        consumption_rate 6 kg/h
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature RUSSIAN_LANCET-3_RADAR_SIG
+   
+end_platform_type
+
+radar_signature RUSSIAN_LANCET-3_RADAR_SIG
+   constant 0.05 m^2
+end_radar_signature

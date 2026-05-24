@@ -1,0 +1,199 @@
+
+include_once platform/RQ-11.txt
+include_once platform/RUSSIAN_LANCET-3.txt
+include_once platform/UJ-22.txt
+include_once platform/Matrice-4E.txt
+include_once platform/Mavic-4-Pro.txt
+include_once platform/CH-5.txt
+include_once platform/MQ-9B.txt
+include_once platform/NERUON.txt
+
+# =============================================================================
+# 想定4: 专家 - 长白山 (123.09E, 49.22N)
+# 16架无人机, 8种型号 (除S-70和Avata-2外)
+# 高海拔地形, 雪天, 多波次攻击
+# =============================================================================
+
+# RQ-11编队 - 从南侧接近
+platform RQ-11_1 RQ-11
+   position 49.19n 123.09e altitude 1200 m 
+   route
+      label Waypoint-0
+      position 49.19n 123.09e altitude 1200 m
+         speed 38 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 1200 m
+   end_route
+end_platform
+
+platform RQ-11_2 RQ-11
+   position 49.18n 123.10e altitude 1300 m 
+   route
+      label Waypoint-0
+      position 49.18n 123.10e altitude 1300 m
+         speed 40 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 1300 m
+   end_route
+end_platform
+
+# LANCET-3编队 - 从东侧接近
+platform RUSSIAN_LANCET-3_1 RUSSIAN_LANCET-3
+   position 49.22n 123.13e altitude 1500 m 
+   route
+      label Waypoint-0
+      position 49.22n 123.13e altitude 1500 m
+         speed 40 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 1500 m
+   end_route
+end_platform
+
+platform RUSSIAN_LANCET-3_2 RUSSIAN_LANCET-3
+   position 49.23n 123.14e altitude 1600 m 
+   route
+      label Waypoint-0
+      position 49.23n 123.14e altitude 1600 m
+         speed 36 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 1600 m
+   end_route
+end_platform
+
+# UJ-22编队 - 从西侧接近
+platform UJ-22_1 UJ-22
+   position 49.22n 123.04e altitude 2000 m 
+   route
+      label Waypoint-0
+      position 49.22n 123.04e altitude 2000 m
+         speed 70 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 2000 m
+   end_route
+end_platform
+
+platform UJ-22_2 UJ-22
+   position 49.21n 123.05e altitude 2200 m 
+   route
+      label Waypoint-0
+      position 49.21n 123.05e altitude 2200 m
+         speed 75 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 2200 m
+   end_route
+end_platform
+
+# Matrice-4E编队 - 从北侧接近
+platform Matrice-4E_1 Matrice-4E
+   position 49.25n 123.08e altitude 900 m 
+   route
+      label Waypoint-0
+      position 49.25n 123.08e altitude 900 m
+         speed 43 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 900 m
+   end_route
+end_platform
+
+platform Matrice-4E_2 Matrice-4E
+   position 49.26n 123.09e altitude 1000 m 
+   route
+      label Waypoint-0
+      position 49.26n 123.09e altitude 1000 m
+         speed 40 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 1000 m
+   end_route
+end_platform
+
+# Mavic-4-Pro编队 - 从东北方向接近
+platform Mavic-4-Pro_1 Mavic-4-Pro
+   position 49.24n 123.12e altitude 850 m 
+   route
+      label Waypoint-0
+      position 49.24n 123.12e altitude 850 m
+         speed 43 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 850 m
+   end_route
+end_platform
+
+platform Mavic-4-Pro_2 Mavic-4-Pro
+   position 49.25n 123.11e altitude 950 m 
+   route
+      label Waypoint-0
+      position 49.25n 123.11e altitude 950 m
+         speed 40 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 950 m
+   end_route
+end_platform
+
+# CH-5编队 - 从西南方向接近, 高空
+platform CH-5_1 CH-5
+   position 49.20n 123.05e altitude 3500 m 
+   route
+      label Waypoint-0
+      position 49.20n 123.05e altitude 3500 m
+         speed 100 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 3500 m
+   end_route
+end_platform
+
+platform CH-5_2 CH-5
+   position 49.19n 123.06e altitude 4000 m 
+   route
+      label Waypoint-0
+      position 49.19n 123.06e altitude 4000 m
+         speed 110 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 4000 m
+   end_route
+end_platform
+
+# MQ-9B编队 - 从东南方向接近, 高空
+platform MQ-9B_1 MQ-9B
+   position 49.19n 123.13e altitude 5000 m 
+   route
+      label Waypoint-0
+      position 49.19n 123.13e altitude 5000 m
+         speed 140 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 5000 m
+   end_route
+end_platform
+
+platform MQ-9B_2 MQ-9B
+   position 49.18n 123.12e altitude 5500 m 
+   route
+      label Waypoint-0
+      position 49.18n 123.12e altitude 5500 m
+         speed 150 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 5500 m
+   end_route
+end_platform
+
+# NERUON编队 - 从西北方向接近, 高速高空
+platform NERUON_1 NERUON
+   position 49.25n 123.04e altitude 6000 m 
+   route
+      label Waypoint-0
+      position 49.25n 123.04e altitude 6000 m
+         speed 250 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 6000 m
+   end_route
+end_platform
+
+platform NERUON_2 NERUON
+   position 49.26n 123.05e altitude 6500 m 
+   route
+      label Waypoint-0
+      position 49.26n 123.05e altitude 6500 m
+         speed 280 km/h
+      label Waypoint-1
+      position 49.22n 123.09e altitude 6500 m
+   end_route
+end_platform

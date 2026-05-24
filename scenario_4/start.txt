@@ -1,0 +1,13 @@
+
+include_once scenario/blue.txt
+include_once scenario/red.txt
+
+event_pipe
+   file output/start.aer
+end_event_pipe
+
+end_time 8 h
+# 想定4: 专家 - 长白山, 亚北极冬季/雪
+# 16架无人机(8种型号), 多波次攻击, 高海拔地形
+start_date dec 15 2025
+start_time 08:00:00

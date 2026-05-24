@@ -1,0 +1,9 @@
+
+include_once platform/weapon_vehicle.txt
+
+# WB武器位置: 双堆集 (116.901085E, 33.423298N)
+platform WB_Weapon MICROWAVE_LAUNCHER_VEHICLE
+   position 33.423298n 116.901085e altitude 50 m
+
+end_platform
+

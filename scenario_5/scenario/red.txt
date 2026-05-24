@@ -1,0 +1,9 @@
+
+include_once platform/weapon_vehicle.txt
+
+# WB武器位置: 美济礁 (115.32E, 9.54N)
+platform WB_Weapon MICROWAVE_LAUNCHER_VEHICLE
+   position 9.54n 115.32e altitude 5 m
+
+end_platform
+

@@ -1,0 +1,55 @@
+
+include_once platform/RQ-11.txt
+include_once platform/Avata-2.txt
+
+# =============================================================================
+# 想定1: 简单 - 塔里木盆地 (88.1856E, 39.5446N)
+# 4架无人机, 2种型号 (RQ-11, Avata-2)
+# 低空低速, 向WB武器方向飞行
+# =============================================================================
+
+# RQ-11编队 - 从东侧接近
+platform RQ-11_1 RQ-11
+   position 39.55n 88.22e altitude 500 m 
+   route
+      label Waypoint-0
+      position 39.55n 88.22e altitude 500 m
+         speed 36 km/h
+      label Waypoint-1
+      position 39.5446n 88.1856e altitude 500 m
+   end_route
+end_platform
+
+platform RQ-11_2 RQ-11
+   position 39.53n 88.21e altitude 600 m 
+   route
+      label Waypoint-0
+      position 39.53n 88.21e altitude 600 m
+         speed 40 km/h
+      label Waypoint-1
+      position 39.5446n 88.1856e altitude 600 m
+   end_route
+end_platform
+
+# Avata-2编队 - 从北侧接近
+platform Avata-2_1 Avata-2
+   position 39.58n 88.18e altitude 300 m 
+   route
+      label Waypoint-0
+      position 39.58n 88.18e altitude 300 m
+         speed 43 km/h
+      label Waypoint-1
+      position 39.5446n 88.1856e altitude 300 m
+   end_route
+end_platform
+
+platform Avata-2_2 Avata-2
+   position 39.57n 88.20e altitude 400 m 
+   route
+      label Waypoint-0
+      position 39.57n 88.20e altitude 400 m
+         speed 40 km/h
+      label Waypoint-1
+      position 39.5446n 88.1856e altitude 400 m
+   end_route
+end_platform

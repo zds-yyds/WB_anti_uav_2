@@ -1,0 +1,9 @@
+
+include_once platform/weapon_vehicle.txt
+
+# WB武器位置: 长白山 (123.09E, 49.22N)
+platform WB_Weapon MICROWAVE_LAUNCHER_VEHICLE
+   position 49.22n 123.09e altitude 800 m
+
+end_platform
+

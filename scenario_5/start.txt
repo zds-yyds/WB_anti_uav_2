@@ -1,0 +1,13 @@
+
+include_once scenario/blue.txt
+include_once scenario/red.txt
+
+event_pipe
+   file output/start.aer
+end_event_pipe
+
+end_time 12 h
+# 想定5: 专家 - 美济礁, 热带海洋/盐雾
+# 20架无人机(全部10种型号), 全频谱威胁, 全方位
+start_date jul 15 2025
+start_time 06:00:00

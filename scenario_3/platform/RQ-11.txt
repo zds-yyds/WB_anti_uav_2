@@ -1,0 +1,35 @@
+/*
+RQ-11 "Raven" - USA
+侦察型, 约1.9kg, 续航1-1.5小时, 控制半径10km, 翼展1.37m
+速度归一化: 10-12 m/s [小型低速]
+*/
+include_once ./UAV.txt
+
+platform_type RQ-11 UAV 
+   icon rq-4
+   
+   edit mover  
+      maximum_speed 43 km/h
+      minimum_speed 36 km/h
+      maximum_altitude 5000 m
+      minimum_altitude 1 m
+   end_mover
+   empty_mass 1.2 kg
+   fuel_mass 0.7 kg
+   edit fuel 
+        maximum_quantity 0.7 kg
+        initial_quantity 0.7 kg
+        consumption_rate 0.6 kg/h
+        aux_data 
+            
+        end_aux_data
+        
+   end_fuel
+   
+   radar_signature RQ-11_RADAR_SIG
+   
+end_platform_type
+
+radar_signature RQ-11_RADAR_SIG
+   constant 0.8 m^2
+end_radar_signature
