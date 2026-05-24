@@ -3,3 +3,7 @@ output/
 *.log
 *.aer
 *.evt
+mission-exception.log
+mission.log
+start.aer
+warlock.log
